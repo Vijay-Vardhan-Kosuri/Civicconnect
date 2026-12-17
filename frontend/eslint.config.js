@@ -3,6 +3,7 @@ import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 
 export default [
+  { ignores: ["dist/**", "node_modules/**", "coverage/**"] },
   js.configs.recommended,
   {
     files: ["src/**/*.{js,jsx}"],
@@ -28,6 +29,8 @@ export default [
         Blob: "readonly",
         WebSocket: "readonly",
         navigator: "readonly",
+        global: "readonly",
+        process: "readonly",
       },
     },
     rules: {
@@ -36,6 +39,23 @@ export default [
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
+    },
+  },
+  {
+    files: ["tests/**/*.{js,jsx}", "*.config.js"],
+    plugins: { react },
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      parserOptions: { ecmaFeatures: { jsx: true } },
+      globals: {
+        global: "readonly",
+        globalThis: "readonly",
+        process: "readonly",
+      },
+    },
+    rules: {
+      "react/jsx-uses-vars": "error",
     },
   },
 ];
