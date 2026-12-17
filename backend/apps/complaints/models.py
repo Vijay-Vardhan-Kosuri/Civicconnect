@@ -1,7 +1,9 @@
 """Complaint categories, grievances, and status lifecycle models."""
+
 from django.conf import settings
 from django.db import models, transaction
 from django.utils import timezone
+
 from apps.core.models import SoftDeleteModel, TimeStampedModel
 
 
@@ -167,9 +169,7 @@ class Complaint(SoftDeleteModel):
         ("IN_APP", "In-App"),
     ]
 
-    reference_number = models.CharField(
-        max_length=32, unique=True, db_index=True, editable=False
-    )
+    reference_number = models.CharField(max_length=32, unique=True, db_index=True, editable=False)
     citizen = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,

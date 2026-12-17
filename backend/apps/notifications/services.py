@@ -1,9 +1,12 @@
 """Notification dispatch service supporting In-App, WebSocket, Email, and configurable SMS."""
+
 import logging
+
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from django.conf import settings
 from django.core.mail import send_mail
+
 from .models import Notification, NotificationPreference
 
 logger = logging.getLogger(__name__)
@@ -29,12 +32,18 @@ def _deliver_email(recipient, title, message):
 
 
 def _deliver_sms(recipient, title, message):
-    if not getattr(settings, "SMS_PROVIDER_ENABLED", False) or not getattr(settings, "SMS_API_KEY", ""):
+    if not getattr(settings, "SMS_PROVIDER_ENABLED", False) or not getattr(
+        settings, "SMS_API_KEY", ""
+    ):
         return "SKIPPED_UNCONFIGURED", "SMS provider credentials not configured."
     if not recipient.phone_number:
         return "FAILED", "Recipient has no phone number on file."
     # Provider integration point (e.g., Twilio/MSG91) when credentials are supplied.
-    logger.info("SMS provider configured (%s); queued SMS to %s", settings.SMS_PROVIDER_NAME, recipient.phone_number)
+    logger.info(
+        "SMS provider configured (%s); queued SMS to %s",
+        settings.SMS_PROVIDER_NAME,
+        recipient.phone_number,
+    )
     return "SENT", f"Dispatched via {settings.SMS_PROVIDER_NAME}."
 
 

@@ -1,4 +1,5 @@
 """Standardized pagination for CivicConnect REST APIs."""
+
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 

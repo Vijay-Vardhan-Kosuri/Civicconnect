@@ -1,6 +1,8 @@
 """Configurable SLA policies, escalation rules, and escalation events."""
+
 from django.conf import settings
 from django.db import models
+
 from apps.complaints.models import ComplaintPriority
 from apps.core.models import SoftDeleteModel, TimeStampedModel
 
@@ -21,12 +23,8 @@ class SLAPolicy(SoftDeleteModel):
         blank=True,
         related_name="sla_policies",
     )
-    priority = models.CharField(
-        max_length=20, choices=ComplaintPriority.choices, db_index=True
-    )
-    target_hours = models.PositiveIntegerField(
-        help_text="Target resolution duration in hours."
-    )
+    priority = models.CharField(max_length=20, choices=ComplaintPriority.choices, db_index=True)
+    target_hours = models.PositiveIntegerField(help_text="Target resolution duration in hours.")
     warning_threshold_percent = models.PositiveSmallIntegerField(default=75)
     target_type = models.CharField(
         max_length=20, choices=TARGET_TYPE_CHOICES, default="CALENDAR_HOURS"

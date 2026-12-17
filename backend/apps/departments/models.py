@@ -1,6 +1,8 @@
 """Municipal department models for CivicConnect."""
+
 from django.conf import settings
 from django.db import models
+
 from apps.core.models import SoftDeleteModel
 from apps.locations.models import Municipality
 

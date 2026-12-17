@@ -1,12 +1,11 @@
 from rest_framework import serializers
+
 from .models import FieldOfficerActivity, ResolutionSubmission
 
 
 class FieldOfficerActivitySerializer(serializers.ModelSerializer):
     officer_name = serializers.CharField(source="officer.full_name", read_only=True)
-    complaint_reference = serializers.CharField(
-        source="complaint.reference_number", read_only=True
-    )
+    complaint_reference = serializers.CharField(source="complaint.reference_number", read_only=True)
 
     class Meta:
         model = FieldOfficerActivity
@@ -27,15 +26,9 @@ class FieldOfficerActivitySerializer(serializers.ModelSerializer):
 
 
 class ResolutionSubmissionSerializer(serializers.ModelSerializer):
-    submitted_by_name = serializers.CharField(
-        source="submitted_by.full_name", read_only=True
-    )
-    reviewed_by_name = serializers.CharField(
-        source="reviewed_by.full_name", read_only=True
-    )
-    complaint_reference = serializers.CharField(
-        source="complaint.reference_number", read_only=True
-    )
+    submitted_by_name = serializers.CharField(source="submitted_by.full_name", read_only=True)
+    reviewed_by_name = serializers.CharField(source="reviewed_by.full_name", read_only=True)
+    complaint_reference = serializers.CharField(source="complaint.reference_number", read_only=True)
 
     class Meta:
         model = ResolutionSubmission

@@ -2,7 +2,9 @@ from django.db.models import Avg, Count, DurationField, ExpressionWrapper, F, Q
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from apps.complaints.models import Complaint, ComplaintStatus
+
 from .models import CitizenProfile
 from .serializers import CitizenProfileSerializer
 
@@ -48,9 +50,7 @@ class CitizenDashboardView(APIView):
                     ]
                 ),
             ),
-            under_investigation=Count(
-                "id", filter=Q(status=ComplaintStatus.UNDER_INVESTIGATION)
-            ),
+            under_investigation=Count("id", filter=Q(status=ComplaintStatus.UNDER_INVESTIGATION)),
             in_progress=Count(
                 "id",
                 filter=Q(
@@ -70,9 +70,7 @@ class CitizenDashboardView(APIView):
         resolved_qs = qs.filter(resolved_at__isnull=False)
         avg_duration = resolved_qs.aggregate(
             avg_time=Avg(
-                ExpressionWrapper(
-                    F("resolved_at") - F("created_at"), output_field=DurationField()
-                )
+                ExpressionWrapper(F("resolved_at") - F("created_at"), output_field=DurationField())
             )
         )["avg_time"]
         avg_hours = round(avg_duration.total_seconds() / 3600, 1) if avg_duration else 0.0

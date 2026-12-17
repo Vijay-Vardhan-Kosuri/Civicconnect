@@ -1,5 +1,7 @@
 from rest_framework import serializers
+
 from apps.accounts.serializers import UserSummarySerializer
+
 from .models import CitizenProfile
 
 

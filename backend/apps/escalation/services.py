@@ -1,12 +1,21 @@
 """SLA calculation and escalation processing services."""
+
 from datetime import timedelta
+
 from django.db import transaction
 from django.utils import timezone
+
 from apps.accounts.models import RoleCode, User
 from apps.audit.services import record_audit_log
-from apps.complaints.models import Complaint, ComplaintPriority, ComplaintStatus, ComplaintStatusHistory
+from apps.complaints.models import (
+    Complaint,
+    ComplaintPriority,
+    ComplaintStatus,
+    ComplaintStatusHistory,
+)
 from apps.notifications.models import NotificationEventType
 from apps.notifications.services import send_notification
+
 from .models import EscalationEvent, EscalationRule, SLAPolicy
 
 DEFAULT_SLA_HOURS = {
@@ -29,7 +38,9 @@ def add_working_hours(start_dt, hours_to_add):
             remaining_minutes -= step
         else:
             if current.hour >= 17 or current.weekday() >= 5:
-                next_day = (current + timedelta(days=1)).replace(hour=9, minute=0, second=0, microsecond=0)
+                next_day = (current + timedelta(days=1)).replace(
+                    hour=9, minute=0, second=0, microsecond=0
+                )
                 while next_day.weekday() >= 5:
                     next_day += timedelta(days=1)
                 current = next_day
@@ -63,7 +74,9 @@ def calculate_expected_resolution(complaint):
     return start + timedelta(hours=fallback_hours)
 
 
-def escalate_complaint(complaint, *, rule=None, triggered_by=None, reason="SLA threshold breached", is_automatic=True):
+def escalate_complaint(
+    complaint, *, rule=None, triggered_by=None, reason="SLA threshold breached", is_automatic=True
+):
     """Escalate a complaint, record history & audit log, and notify admins."""
     with transaction.atomic():
         next_level = (complaint.escalation_level or 0) + 1
@@ -131,9 +144,9 @@ def process_overdue_complaints():
         ComplaintStatus.CLOSED,
         ComplaintStatus.REJECTED,
     ]
-    overdue_qs = Complaint.objects.filter(
-        expected_resolution_at__lt=now
-    ).exclude(status__in=terminal_statuses)
+    overdue_qs = Complaint.objects.filter(expected_resolution_at__lt=now).exclude(
+        status__in=terminal_statuses
+    )
 
     escalated_count = 0
     rules = list(EscalationRule.objects.filter(is_active=True).order_by("level"))
@@ -146,7 +159,11 @@ def process_overdue_complaints():
 
         target_level = complaint.escalation_level + 1
         matching_rule = next(
-            (r for r in rules if r.level == target_level and overdue_hours >= r.overdue_hours_threshold),
+            (
+                r
+                for r in rules
+                if r.level == target_level and overdue_hours >= r.overdue_hours_threshold
+            ),
             None,
         )
         if matching_rule or complaint.escalation_level == 0:

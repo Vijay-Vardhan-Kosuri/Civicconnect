@@ -1,4 +1,5 @@
 """Health check and system settings views."""
+
 from django.db import connection
 from rest_framework import serializers, status, viewsets
 from rest_framework.permissions import AllowAny
@@ -6,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsSuperAdmin
+
 from .models import SystemSetting
 
 

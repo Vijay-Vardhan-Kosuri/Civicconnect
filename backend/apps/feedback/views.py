@@ -1,7 +1,7 @@
 from django.utils import timezone
-from rest_framework import status, viewsets
+from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
+
 from apps.accounts.models import RoleCode
 from apps.accounts.permissions import IsCitizen, IsGrievanceReviewer
 from apps.audit.services import record_audit_log
@@ -9,6 +9,7 @@ from apps.complaints.models import ComplaintStatus
 from apps.complaints.services import transition_complaint_status
 from apps.notifications.models import NotificationEventType
 from apps.notifications.services import send_notification
+
 from .models import ComplaintReview, Feedback
 from .serializers import ComplaintReviewSerializer, FeedbackSerializer
 
@@ -105,9 +106,8 @@ class ComplaintReviewViewSet(viewsets.ModelViewSet):
             description=f"Reviewer recorded decision {review.decision} for {review.complaint.reference_number}",
             request=self.request,
         )
-        if (
-            review.decision == "REOPEN_RECOMMENDED"
-            and review.complaint.can_transition_to(ComplaintStatus.REOPENED)
+        if review.decision == "REOPEN_RECOMMENDED" and review.complaint.can_transition_to(
+            ComplaintStatus.REOPENED
         ):
             transition_complaint_status(
                 review.complaint,

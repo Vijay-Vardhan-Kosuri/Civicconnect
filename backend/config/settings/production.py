@@ -1,4 +1,5 @@
 """Production settings for CivicConnect."""
+
 from .base import *  # noqa: F403, F401
 
 DEBUG = False

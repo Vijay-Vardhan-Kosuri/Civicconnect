@@ -1,4 +1,5 @@
 """Middleware to capture request IP and user agent in thread-local context for audit logging."""
+
 import threading
 
 _audit_context = threading.local()

@@ -1,13 +1,13 @@
 from rest_framework import serializers
+
 from apps.complaints.models import ComplaintStatus
+
 from .models import ComplaintReview, Feedback
 
 
 class FeedbackSerializer(serializers.ModelSerializer):
     citizen_name = serializers.CharField(source="citizen.full_name", read_only=True)
-    complaint_reference = serializers.CharField(
-        source="complaint.reference_number", read_only=True
-    )
+    complaint_reference = serializers.CharField(source="complaint.reference_number", read_only=True)
 
     class Meta:
         model = Feedback
@@ -52,9 +52,7 @@ class FeedbackSerializer(serializers.ModelSerializer):
 
 class ComplaintReviewSerializer(serializers.ModelSerializer):
     reviewer_name = serializers.CharField(source="reviewer.full_name", read_only=True)
-    complaint_reference = serializers.CharField(
-        source="complaint.reference_number", read_only=True
-    )
+    complaint_reference = serializers.CharField(source="complaint.reference_number", read_only=True)
 
     class Meta:
         model = ComplaintReview

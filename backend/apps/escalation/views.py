@@ -4,8 +4,14 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from apps.accounts.models import RoleCode
-from apps.accounts.permissions import IsDepartmentAdminOrAbove, IsMunicipalAdminOrAbove, IsSuperAdmin
+from apps.accounts.permissions import (
+    IsDepartmentAdminOrAbove,
+    IsMunicipalAdminOrAbove,
+    IsSuperAdmin,
+)
+
 from .models import EscalationEvent, EscalationRule, SLAPolicy
 from .serializers import EscalationEventSerializer, EscalationRuleSerializer, SLAPolicySerializer
 from .services import process_overdue_complaints
@@ -54,7 +60,9 @@ class EscalationEventViewSet(viewsets.ReadOnlyModelViewSet):
         event.acknowledged = True
         event.acknowledged_by = request.user
         event.acknowledged_at = timezone.now()
-        event.save(update_fields=["acknowledged", "acknowledged_by", "acknowledged_at", "updated_at"])
+        event.save(
+            update_fields=["acknowledged", "acknowledged_by", "acknowledged_at", "updated_at"]
+        )
         return Response(EscalationEventSerializer(event).data)
 
 

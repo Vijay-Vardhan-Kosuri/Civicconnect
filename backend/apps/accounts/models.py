@@ -1,8 +1,11 @@
 """Custom User, Role, Permission, and Session models for CivicConnect RBAC."""
+
 from datetime import timedelta
+
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 from django.utils import timezone
+
 from apps.core.models import SoftDeleteModel, TimeStampedModel
 
 
@@ -34,9 +37,7 @@ class Permission(TimeStampedModel):
 class Role(TimeStampedModel):
     """System or custom role grouping granular permissions."""
 
-    code = models.CharField(
-        max_length=40, unique=True, choices=RoleCode.choices, db_index=True
-    )
+    code = models.CharField(max_length=40, unique=True, choices=RoleCode.choices, db_index=True)
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
     permissions = models.ManyToManyField(Permission, blank=True, related_name="roles")
@@ -169,9 +170,7 @@ class User(AbstractBaseUser, PermissionsMixin, SoftDeleteModel):
             return True
         if self.role and self.role.permissions.filter(code=perm_code).exists():
             return True
-        return self.user_roles.filter(
-            is_active=True, role__permissions__code=perm_code
-        ).exists()
+        return self.user_roles.filter(is_active=True, role__permissions__code=perm_code).exists()
 
     def is_locked(self):
         if self.locked_until and self.locked_until > timezone.now():

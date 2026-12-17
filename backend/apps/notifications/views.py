@@ -4,6 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from .models import Notification, NotificationPreference
 from .serializers import NotificationPreferenceSerializer, NotificationSerializer
 
@@ -31,8 +32,8 @@ class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
 
     @action(detail=False, methods=["post"], url_path="mark-all-read")
     def mark_all_read(self, request):
-        updated = self.get_queryset().filter(is_read=False).update(
-            is_read=True, read_at=timezone.now()
+        updated = (
+            self.get_queryset().filter(is_read=False).update(is_read=True, read_at=timezone.now())
         )
         return Response({"marked_read": updated}, status=status.HTTP_200_OK)
 

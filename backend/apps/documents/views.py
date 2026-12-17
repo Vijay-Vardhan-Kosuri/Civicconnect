@@ -2,7 +2,9 @@ from rest_framework import status, viewsets
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+
 from apps.accounts.models import RoleCode
+
 from .models import ComplaintAttachment
 from .serializers import ComplaintAttachmentSerializer
 
@@ -32,10 +34,7 @@ class ComplaintAttachmentViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         complaint = serializer.validated_data["complaint"]
-        if (
-            request.user.has_role(RoleCode.CITIZEN)
-            and complaint.citizen_id != request.user.id
-        ):
+        if request.user.has_role(RoleCode.CITIZEN) and complaint.citizen_id != request.user.id:
             return Response(
                 {"detail": "You can only upload attachments to your own complaints."},
                 status=status.HTTP_403_FORBIDDEN,

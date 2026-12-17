@@ -3,10 +3,12 @@ from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+
 from apps.accounts.models import RoleCode, User
 from apps.accounts.permissions import IsMunicipalAdminOrAbove
 from apps.accounts.serializers import UserSummarySerializer
 from apps.audit.services import record_audit_log
+
 from .models import Department
 from .serializers import DepartmentSerializer
 

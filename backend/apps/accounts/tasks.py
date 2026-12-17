@@ -1,6 +1,8 @@
 """Celery background tasks for account maintenance."""
+
 from celery import shared_task
 from django.utils import timezone
+
 from .models import UserSession
 
 

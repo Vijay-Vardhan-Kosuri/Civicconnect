@@ -1,5 +1,7 @@
 """DRF Role-Based and Object-Level Permission Classes for CivicConnect."""
+
 from rest_framework.permissions import BasePermission
+
 from .models import RoleCode
 
 

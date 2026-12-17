@@ -1,5 +1,7 @@
 """Standardized DRF exception handler."""
+
 import logging
+
 from rest_framework.views import exception_handler
 
 logger = logging.getLogger(__name__)

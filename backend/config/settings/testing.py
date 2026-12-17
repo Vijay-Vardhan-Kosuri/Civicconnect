@@ -1,5 +1,7 @@
 """Testing settings for CivicConnect."""
+
 import os
+
 from .base import *  # noqa: F403, F401
 
 DEBUG = False

@@ -1,5 +1,7 @@
 """Municipality, Zone, and Ward models for CivicConnect."""
+
 from django.db import models
+
 from apps.core.models import SoftDeleteModel
 
 
@@ -29,9 +31,7 @@ class Municipality(SoftDeleteModel):
 class Zone(SoftDeleteModel):
     """Administrative zone within a municipality."""
 
-    municipality = models.ForeignKey(
-        Municipality, on_delete=models.CASCADE, related_name="zones"
-    )
+    municipality = models.ForeignKey(Municipality, on_delete=models.CASCADE, related_name="zones")
     name = models.CharField(max_length=120)
     code = models.CharField(max_length=30)
     description = models.TextField(blank=True)
@@ -49,9 +49,7 @@ class Zone(SoftDeleteModel):
 class Ward(SoftDeleteModel):
     """Electoral/administrative ward within a municipality and optional zone."""
 
-    municipality = models.ForeignKey(
-        Municipality, on_delete=models.CASCADE, related_name="wards"
-    )
+    municipality = models.ForeignKey(Municipality, on_delete=models.CASCADE, related_name="wards")
     zone = models.ForeignKey(
         Zone, on_delete=models.SET_NULL, null=True, blank=True, related_name="wards"
     )

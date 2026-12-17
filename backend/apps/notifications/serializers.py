@@ -1,11 +1,10 @@
 from rest_framework import serializers
+
 from .models import Notification, NotificationPreference
 
 
 class NotificationSerializer(serializers.ModelSerializer):
-    complaint_reference = serializers.CharField(
-        source="complaint.reference_number", read_only=True
-    )
+    complaint_reference = serializers.CharField(source="complaint.reference_number", read_only=True)
 
     class Meta:
         model = Notification

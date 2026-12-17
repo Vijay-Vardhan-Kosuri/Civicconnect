@@ -1,4 +1,5 @@
 """Abstract base models and system settings for CivicConnect."""
+
 from django.db import models
 from django.utils import timezone
 

@@ -3,6 +3,7 @@ from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+
 from apps.accounts.models import RoleCode
 from apps.accounts.permissions import IsDepartmentAdminOrAbove
 from apps.audit.services import record_audit_log
@@ -10,6 +11,7 @@ from apps.complaints.models import ComplaintStatus
 from apps.complaints.services import transition_complaint_status
 from apps.notifications.models import NotificationEventType
 from apps.notifications.services import send_notification
+
 from .models import AssignmentHistory, ComplaintAssignment
 from .serializers import AssignmentHistorySerializer, ComplaintAssignmentSerializer
 
@@ -61,9 +63,9 @@ class ComplaintAssignmentViewSet(viewsets.ModelViewSet):
         with transaction.atomic():
             prev_dept = complaint.department
             prev_officer = complaint.assigned_officer
-            ComplaintAssignment.objects.filter(
-                complaint=complaint, status="ACTIVE"
-            ).update(status="REASSIGNED")
+            ComplaintAssignment.objects.filter(complaint=complaint, status="ACTIVE").update(
+                status="REASSIGNED"
+            )
 
             assignment = ComplaintAssignment.objects.create(
                 complaint=complaint,

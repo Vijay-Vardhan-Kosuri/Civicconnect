@@ -1,5 +1,8 @@
 """Authentication, RBAC, and User Management API views."""
-from datetime import datetime, timezone as dt_timezone
+
+from datetime import datetime
+from datetime import timezone as dt_timezone
+
 from django.utils import timezone
 from rest_framework import generics, status, viewsets
 from rest_framework.decorators import action
@@ -12,6 +15,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 
 from apps.audit.middleware import get_client_ip
 from apps.audit.services import record_audit_log
+
 from .models import Permission, Role, RoleCode, User, UserSession
 from .permissions import IsMunicipalAdminOrAbove, IsSuperAdmin
 from .serializers import (
@@ -32,11 +36,7 @@ def _issue_tokens_for_user(user, request):
     refresh = RefreshToken.for_user(user)
     jti = str(refresh.get("jti", ""))
     exp_ts = refresh.get("exp")
-    expires_at = (
-        datetime.fromtimestamp(exp_ts, tz=dt_timezone.utc)
-        if exp_ts
-        else timezone.now()
-    )
+    expires_at = datetime.fromtimestamp(exp_ts, tz=dt_timezone.utc) if exp_ts else timezone.now()
     UserSession.objects.create(
         user=user,
         jti=jti,
@@ -205,7 +205,14 @@ class UserViewSet(viewsets.ModelViewSet):
     search_fields = ["full_name", "email", "phone_number", "employee_id"]
 
     def get_permissions(self):
-        if self.action in ("create", "update", "partial_update", "destroy", "deactivate", "activate"):
+        if self.action in (
+            "create",
+            "update",
+            "partial_update",
+            "destroy",
+            "deactivate",
+            "activate",
+        ):
             return [IsMunicipalAdminOrAbove()]
         return [IsAuthenticated()]
 
@@ -277,7 +284,9 @@ class UserViewSet(viewsets.ModelViewSet):
         target.is_active = True
         target.locked_until = None
         target.failed_login_attempts = 0
-        target.save(update_fields=["is_active", "locked_until", "failed_login_attempts", "updated_at"])
+        target.save(
+            update_fields=["is_active", "locked_until", "failed_login_attempts", "updated_at"]
+        )
         return Response({"detail": "User activated."})
 
 

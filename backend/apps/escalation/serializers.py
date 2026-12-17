@@ -1,4 +1,5 @@
 from rest_framework import serializers
+
 from .models import EscalationEvent, EscalationRule, SLAPolicy
 
 
@@ -38,13 +39,9 @@ class EscalationRuleSerializer(serializers.ModelSerializer):
 
 
 class EscalationEventSerializer(serializers.ModelSerializer):
-    complaint_reference = serializers.CharField(
-        source="complaint.reference_number", read_only=True
-    )
+    complaint_reference = serializers.CharField(source="complaint.reference_number", read_only=True)
     complaint_title = serializers.CharField(source="complaint.title", read_only=True)
-    triggered_by_name = serializers.CharField(
-        source="triggered_by.full_name", read_only=True
-    )
+    triggered_by_name = serializers.CharField(source="triggered_by.full_name", read_only=True)
 
     class Meta:
         model = EscalationEvent

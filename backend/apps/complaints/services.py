@@ -1,4 +1,5 @@
 """Domain services for complaint creation, status transitions, and SLA tracking."""
+
 from django.db import transaction
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
@@ -7,6 +8,7 @@ from apps.audit.services import record_audit_log
 from apps.escalation.services import calculate_expected_resolution
 from apps.notifications.models import NotificationEventType
 from apps.notifications.services import send_notification
+
 from .models import ComplaintStatus, ComplaintStatusHistory
 
 
@@ -75,9 +77,7 @@ def transition_complaint_status(
     """Validate and execute a complaint status transition with full auditability."""
     if not complaint.can_transition_to(to_status):
         raise ValidationError(
-            {
-                "status": f"Invalid status transition from '{complaint.status}' to '{to_status}'."
-            }
+            {"status": f"Invalid status transition from '{complaint.status}' to '{to_status}'."}
         )
 
     from_status = complaint.status

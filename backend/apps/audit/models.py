@@ -1,4 +1,5 @@
 """Immutable audit trail models for CivicConnect."""
+
 from django.conf import settings
 from django.db import models
 

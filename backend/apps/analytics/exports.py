@@ -1,13 +1,14 @@
 """CSV, Excel, and PDF report generators for CivicConnect."""
+
 import csv
 import io
+
 from django.http import HttpResponse
 from openpyxl import Workbook
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-
 
 REPORT_HEADERS = [
     "Reference",

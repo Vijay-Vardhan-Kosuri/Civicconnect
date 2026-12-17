@@ -1,6 +1,8 @@
 """Citizen profile extension model for CivicConnect."""
+
 from django.conf import settings
 from django.db import models
+
 from apps.core.models import TimeStampedModel
 
 

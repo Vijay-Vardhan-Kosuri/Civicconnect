@@ -1,5 +1,7 @@
 from rest_framework import viewsets
+
 from apps.accounts.permissions import IsSuperAdmin
+
 from .models import AuditLog
 from .serializers import AuditLogSerializer
 

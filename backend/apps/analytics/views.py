@@ -1,7 +1,9 @@
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from apps.accounts.permissions import IsDepartmentAdminOrAbove
+
 from .exports import (
     export_complaints_csv,
     export_complaints_excel,

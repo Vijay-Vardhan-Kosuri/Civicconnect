@@ -1,5 +1,7 @@
 """Development settings for CivicConnect."""
+
 import os
+
 from .base import *  # noqa: F403, F401
 
 DEBUG = True
@@ -20,4 +22,7 @@ if os.environ.get("USE_IN_MEMORY_CHANNELS", "True").lower() in ("true", "1"):
         }
     }
 
-CELERY_TASK_ALWAYS_EAGER = os.environ.get("CELERY_TASK_ALWAYS_EAGER", "True").lower() in ("true", "1")
+CELERY_TASK_ALWAYS_EAGER = os.environ.get("CELERY_TASK_ALWAYS_EAGER", "True").lower() in (
+    "true",
+    "1",
+)

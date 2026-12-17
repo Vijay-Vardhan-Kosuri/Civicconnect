@@ -1,6 +1,8 @@
 """Field officer activities, investigation notes, and resolution submission models."""
+
 from django.conf import settings
 from django.db import models
+
 from apps.core.models import TimeStampedModel
 
 
@@ -28,19 +30,17 @@ class FieldOfficerActivity(TimeStampedModel):
     )
     notes = models.TextField()
     is_visible_to_citizen = models.BooleanField(default=True)
-    captured_latitude = models.DecimalField(
-        max_digits=9, decimal_places=6, null=True, blank=True
-    )
-    captured_longitude = models.DecimalField(
-        max_digits=9, decimal_places=6, null=True, blank=True
-    )
+    captured_latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    captured_longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
 
     class Meta:
         db_table = "cc_field_officer_activities"
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.complaint.reference_number} - {self.activity_type} by {self.officer.full_name}"
+        return (
+            f"{self.complaint.reference_number} - {self.activity_type} by {self.officer.full_name}"
+        )
 
 
 class ResolutionSubmission(TimeStampedModel):

@@ -1,6 +1,8 @@
 """Notification and NotificationPreference models for CivicConnect."""
+
 from django.conf import settings
 from django.db import models
+
 from apps.core.models import TimeStampedModel
 
 
@@ -55,9 +57,7 @@ class Notification(TimeStampedModel):
     message = models.TextField()
     is_read = models.BooleanField(default=False, db_index=True)
     read_at = models.DateTimeField(null=True, blank=True)
-    delivery_status = models.CharField(
-        max_length=30, choices=DELIVERY_STATUS, default="SENT"
-    )
+    delivery_status = models.CharField(max_length=30, choices=DELIVERY_STATUS, default="SENT")
     delivery_detail = models.CharField(max_length=255, blank=True)
 
     class Meta:

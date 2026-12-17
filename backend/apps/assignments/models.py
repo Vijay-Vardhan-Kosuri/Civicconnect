@@ -1,6 +1,8 @@
 """Complaint assignment and reassignment history models."""
+
 from django.conf import settings
 from django.db import models
+
 from apps.core.models import TimeStampedModel
 
 

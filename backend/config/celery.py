@@ -1,5 +1,7 @@
 """Celery configuration for CivicConnect background processing."""
+
 import os
+
 from celery import Celery
 from celery.schedules import crontab
 

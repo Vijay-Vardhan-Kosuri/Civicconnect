@@ -1,9 +1,12 @@
 """Attachment and evidence document models with secure upload validation."""
+
 import os
 import uuid
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+
 from apps.core.models import TimeStampedModel
 
 
@@ -56,9 +59,7 @@ class ComplaintAttachment(TimeStampedModel):
     attachment_type = models.CharField(
         max_length=30, choices=ATTACHMENT_TYPES, default="COMPLAINT_PHOTO"
     )
-    file = models.FileField(
-        upload_to=attachment_upload_path, validators=[validate_upload_file]
-    )
+    file = models.FileField(upload_to=attachment_upload_path, validators=[validate_upload_file])
     original_filename = models.CharField(max_length=255)
     mime_type = models.CharField(max_length=100, blank=True)
     file_size = models.PositiveIntegerField(default=0)

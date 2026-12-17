@@ -1,5 +1,7 @@
 """Helper service for recording audit logs consistently."""
+
 import logging
+
 from .middleware import get_audit_context, get_client_ip
 from .models import AuditLog
 

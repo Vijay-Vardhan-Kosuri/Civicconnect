@@ -1,6 +1,8 @@
 """Database-backed analytics queries with role-based scoping and filtering."""
+
 from django.db.models import Avg, Count, DurationField, ExpressionWrapper, F, Q
 from django.db.models.functions import TruncMonth
+
 from apps.accounts.models import RoleCode
 from apps.complaints.models import Complaint, ComplaintStatus
 
@@ -49,7 +51,8 @@ def compute_overview_metrics(qs):
         rejected_complaints=Count("id", filter=Q(status=ComplaintStatus.REJECTED)),
         overdue_complaints=Count(
             "id",
-            filter=Q(is_overdue=True) & ~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED]),
+            filter=Q(is_overdue=True)
+            & ~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED]),
         ),
         escalated_complaints=Count("id", filter=Q(escalation_level__gt=0)),
         sla_compliant=Count(
@@ -90,10 +93,13 @@ def compute_department_breakdown(qs):
         .annotate(
             total=Count("id"),
             resolved=Count("id", filter=Q(status__in=resolved_statuses)),
-            pending=Count("id", filter=~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED])),
+            pending=Count(
+                "id", filter=~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED])
+            ),
             overdue=Count(
                 "id",
-                filter=Q(is_overdue=True) & ~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED]),
+                filter=Q(is_overdue=True)
+                & ~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED]),
             ),
         )
         .order_by("-total")
@@ -115,7 +121,9 @@ def compute_ward_breakdown(qs):
         .annotate(
             total=Count("id"),
             resolved=Count("id", filter=Q(status__in=resolved_statuses)),
-            pending=Count("id", filter=~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED])),
+            pending=Count(
+                "id", filter=~Q(status__in=resolved_statuses + [ComplaintStatus.REJECTED])
+            ),
         )
         .order_by("-total")
     )

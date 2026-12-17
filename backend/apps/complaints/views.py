@@ -3,6 +3,7 @@ from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+
 from apps.accounts.models import RoleCode
 from apps.accounts.permissions import (
     IsDepartmentAdminOrAbove,
@@ -12,6 +13,7 @@ from apps.accounts.permissions import (
 from apps.escalation.services import escalate_complaint
 from apps.notifications.models import NotificationEventType
 from apps.notifications.services import send_notification
+
 from .models import (
     Complaint,
     ComplaintCategory,
@@ -92,12 +94,14 @@ class ComplaintViewSet(viewsets.ModelViewSet):
             return qs.filter(assigned_officer=user)
         if user.has_role(RoleCode.GRIEVANCE_REVIEWER):
             return qs.filter(
-                Q(status__in=[
-                    ComplaintStatus.REJECTED,
-                    ComplaintStatus.RESOLVED,
-                    ComplaintStatus.REOPENED,
-                    ComplaintStatus.ESCALATED,
-                ])
+                Q(
+                    status__in=[
+                        ComplaintStatus.REJECTED,
+                        ComplaintStatus.RESOLVED,
+                        ComplaintStatus.REOPENED,
+                        ComplaintStatus.ESCALATED,
+                    ]
+                )
                 | Q(feedback__is_disputed=True)
                 | Q(reviews__isnull=False)
             ).distinct()
@@ -221,10 +225,7 @@ class ComplaintViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=["post"])
     def reopen(self, request, pk=None):
         complaint = self.get_object()
-        if (
-            request.user.has_role(RoleCode.CITIZEN)
-            and complaint.citizen_id != request.user.id
-        ):
+        if request.user.has_role(RoleCode.CITIZEN) and complaint.citizen_id != request.user.id:
             return Response(
                 {"detail": "You can only reopen your own complaints."},
                 status=status.HTTP_403_FORBIDDEN,

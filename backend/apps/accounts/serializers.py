@@ -1,10 +1,13 @@
 """Serializers for CivicConnect authentication, RBAC, and user management."""
+
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
+
 from apps.citizens.models import CitizenProfile
 from apps.notifications.models import NotificationPreference
+
 from .models import Permission, Role, RoleCode, User, UserSession
 
 

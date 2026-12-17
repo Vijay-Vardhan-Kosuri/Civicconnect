@@ -5,6 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from apps.accounts.models import RoleCode
 from apps.accounts.permissions import IsDepartmentAdminOrAbove, IsFieldOfficer
 from apps.assignments.models import ComplaintAssignment
@@ -14,6 +15,7 @@ from apps.complaints.serializers import ComplaintListSerializer
 from apps.complaints.services import transition_complaint_status
 from apps.notifications.models import NotificationEventType
 from apps.notifications.services import send_notification
+
 from .models import FieldOfficerActivity, ResolutionSubmission
 from .serializers import FieldOfficerActivitySerializer, ResolutionSubmissionSerializer
 
@@ -62,7 +64,9 @@ class FieldProgressCreateView(APIView):
                 {"detail": "You are not assigned to this complaint."},
                 status=status.HTTP_403_FORBIDDEN,
             )
-        activities = FieldOfficerActivity.objects.filter(complaint=complaint).select_related("officer")
+        activities = FieldOfficerActivity.objects.filter(complaint=complaint).select_related(
+            "officer"
+        )
         return Response(FieldOfficerActivitySerializer(activities, many=True).data)
 
     def post(self, request, complaint_id):
@@ -170,9 +174,7 @@ class ResolutionSubmissionViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         user = self.request.user
-        qs = ResolutionSubmission.objects.select_related(
-            "complaint", "submitted_by", "reviewed_by"
-        )
+        qs = ResolutionSubmission.objects.select_related("complaint", "submitted_by", "reviewed_by")
         if user.has_role(RoleCode.SUPER_ADMIN):
             return qs
         if user.has_role(RoleCode.MUNICIPAL_ADMIN):
