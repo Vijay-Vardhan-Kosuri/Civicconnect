@@ -1,0 +1,20 @@
+name: CivicConnect CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    uses: ./.github/workflows/backend-tests.yml
+
+  frontend:
+    uses: ./.github/workflows/frontend-tests.yml
+
+  quality:
+    uses: ./.github/workflows/code-quality.yml
